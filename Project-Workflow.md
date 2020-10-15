@@ -17,7 +17,7 @@
 
 ## Schemas
 
-### 1. User Schama
+### 1. User Schema
 - Username
 - Email id *( preferably webmail, for proving one-person one-account)*
 - Password
@@ -25,7 +25,7 @@
 				- the name of the group the user is part of
 				- Number of tokens he/she has left in it.*(Encrypted)*
 
-### 2. Group Schama
+### 2. Group Schema
 - Name
 - Admin(s)
 - Array of members
