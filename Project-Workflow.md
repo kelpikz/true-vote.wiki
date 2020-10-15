@@ -39,12 +39,12 @@
 - array of votes
 - result ( ? ) *(Ambiguity: If we store it in plain someone not part of the group will be able to see the result. If we encrypt it with the admin's master key, the admin might be able to manipulate the result)*
 
-## 3. Main work
+##  Main work
 *Stuff which requires a lot more research.*
 1. Figure out a zero-knowledge proof for the verifying vote
 2. Develop a secure MPC model.
 
-## 4. Ambiguities
+## Ambiguities
 
 1. All voters need to be present to perform MPC.
 2. Verifying the integrity of the vote while performing MPC.
