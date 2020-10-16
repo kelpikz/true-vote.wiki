@@ -4,15 +4,15 @@
 
 1. A person will create a group and can add students to it / invite the students
 2. Every participant of the group will be awarded a set number of tokens when they join the group. This token count is encrypted with the user's master key and stored in the database. (We'll get to where it is stored later)
-3. To create a **poll**, the admin can create a form with a question with the different options for voting.
+3. To create a **poll**, the admin can create a form with a question along with different voting options( can be a MCQ or a Y/N ).
 	 > can be done by displaying a form where the admin can create a question and some option, along with the polling date and time.
 	 
 4. During the poll, the participant can pick his desired option quadratically.
 5.  His/ her vote is encrypted and sent to the server along with the zn-proofs verifying his vote satisfies the requirements, which are
-	-  The vote should be a part of one of the options given in the poll. 
-	- The person has the required tokens to make the vote
+	- The vote should be a part of one of the options given in the poll. 
+	- The person has enough tokens to cast his/her vote (ex: the person needs to have 9 tokens to purchase 3 votes) 
 6. This data is then stored in  the server
-7. After the polling, the results are calculated by secure Multi-Party-Computation (MPC), with the data is verified with the referencing it with the encrypted data in the server. *( not sure how we verify if the votes are valid during the MPC ).* **Problem: All the voters need to be online to perform MPC.** 
+7. After the polling, the results are calculated by secure Multi-Party-Computation (MPC), this is done by splitting the votes between all the voters and computing the result. *( not sure how we verify if the votes are valid during the MPC ).* **Problem: All the voters need to be online to perform MPC.** 
 8. The result is computed and announced. This is saved in the database in encrypted form.
 
 ## Schemas
@@ -40,7 +40,7 @@
 - result ( ? ) *(Ambiguity: If we store it in plain someone not part of the group will be able to see the result. If we encrypt it with the admin's master key, the admin might be able to manipulate the result)*
 
 ##  Main work
-*Stuff which requires a lot more research.*
+*Stuff, which requires a lot more research.*
 1. Figure out a zero-knowledge proof for the verifying vote
 2. Develop a secure MPC model.
 
